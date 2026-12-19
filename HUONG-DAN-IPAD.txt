@@ -1,0 +1,150 @@
+PHOTOBOOTH CHO iPAD — HƯỚNG DẪN
+================================
+
+Yêu cầu: iPad có cổng USB-C (iPad M1 được), iPadOS 17 trở lên.
+
+------------------------------------------------------------
+1. CÀI APP LÊN iPAD
+------------------------------------------------------------
+Cách A — Chạy trong Swift Playgrounds (miễn phí, không cần Mac):
+  1. Cài "Swift Playgrounds" (Apple, miễn phí) từ App Store trên iPad.
+  2. Tải file PhotoBooth-iPad.zip về iPad, lưu vào app Tệp (Files).
+  3. Trong app Tệp, chạm vào file zip để giải nén → có thư mục PhotoBooth.swiftpm.
+  4. Chạm vào PhotoBooth.swiftpm → mở bằng Swift Playgrounds.
+  5. Chờ biên dịch. App hiện ở khung xem trước bên phải; bấm nút phóng to để
+     chạy toàn màn hình. Cho phép Camera / Ảnh khi được hỏi.
+  Lưu ý: cách này app chạy bên trong Swift Playgrounds, không có biểu tượng
+  riêng. Mỗi lần dùng: mở Swift Playgrounds → mở PhotoBooth → chạy toàn màn hình.
+  (Có thể tạo phím tắt mở nhanh Swift Playgrounds bằng app Phím tắt.)
+
+Cách B — Thành app thật trên iPad qua TestFlight (không cần Mac):
+  1. Đăng ký Apple Developer Program (99 USD/năm) bằng Apple ID.
+  2. Trong Swift Playgrounds, mở PhotoBooth → cài đặt app (App Settings):
+     chọn Team, đổi Bundle ID thành tên riêng (ví dụ vn.tencuaban.photobooth).
+  3. Chọn "Upload to App Store Connect".
+  4. Vào appstoreconnect.apple.com → TestFlight, thêm chính mình làm người thử.
+  5. Cài app TestFlight trên iPad → cài PhotoBooth. App có biểu tượng riêng,
+     chạy độc lập. Mỗi bản TestFlight dùng được 90 ngày, tải bản mới để gia hạn.
+
+Cách C — Có máy Mac:
+  Mở PhotoBooth.swiftpm bằng Xcode, cắm iPad, chọn iPad, bấm Run.
+  Apple ID miễn phí: app chạy được 7 ngày rồi phải cài lại.
+  Tài khoản trả phí: chạy 1 năm, hoặc dùng TestFlight như cách B.
+
+Nếu báo lỗi biên dịch: chụp màn hình lỗi gửi lại để sửa.
+
+------------------------------------------------------------
+2. NGUỒN HÌNH
+------------------------------------------------------------
+(Cài đặt > Camera xem trước)
+  • Camera trước / camera sau của iPad.
+  • Camera ngoài qua USB-C (chuẩn UVC):
+      - Capture card HDMI (Elgato Cam Link 4K, Ugreen, loại rẻ 4K→1080p…):
+        cắm cổng HDMI của máy ảnh vào capture card, capture card vào iPad.
+        Bật "clean HDMI" (tắt thông tin hiển thị trên HDMI) trong menu máy ảnh.
+      - Máy ảnh có chế độ UVC/USB streaming (nhiều đời Sony, Canon R, Nikon Z,
+        Fujifilm X mới): chọn chế độ đó trong menu USB của máy rồi cắm thẳng vào iPad.
+      - Webcam USB.
+
+(Cài đặt > Ảnh gốc từ máy ảnh (USB))
+  • "Khung hình từ camera xem trước": nhanh, ổn định nhất.
+  • "Máy ảnh USB: chờ ảnh khi bấm nút/remote": cắm cáp USB của máy ảnh (chế độ
+    PTP/PC, có thẻ nhớ, chụp JPEG hoặc RAW+JPEG). Khách bấm remote của máy ảnh,
+    app tự tải ẢNH GỐC độ phân giải đầy đủ về để ghép và in.
+  • "Máy ảnh USB: app bấm chụp (thử nghiệm)": app tự gửi lệnh chụp sau đếm ngược.
+    Canon EOS và Nikon có thể nhận lệnh; Sony thường không. Nếu không được,
+    dùng chế độ "chờ ảnh".
+  Mẹo mạnh nhất: dùng hub USB-C, vừa cắm capture card (hình xem trước trực tiếp)
+  vừa cắm cáp USB máy ảnh (ảnh gốc để in).
+
+------------------------------------------------------------
+2B. MÁY ẢNH CỦA BẠN: SONY a7 III VÀ CANON EOS
+------------------------------------------------------------
+Cách đơn giản nhất: chỉ một sợi cáp USB, chọn nguồn
+"Máy ảnh qua cáp USB (Canon EOS, Sony Alpha)" trong Cài đặt > Camera xem trước.
+App sẽ: hiện hình xem trước trực tiếp từ máy ảnh, tự bấm chụp sau đếm ngược,
+lấy ảnh JPEG gốc về ghép và in.
+Lưu ý: chế độ này app tự gửi lệnh PTP riêng của từng hãng, mới viết, chưa thử
+trên máy thật.
+
+SONY a7 III
+  Cáp: USB-C (iPad) ↔ Micro-USB (a7 III). Dùng cáp có truyền dữ liệu,
+  hoặc cáp USB-C ra USB-C kèm đầu chuyển.
+  Trong menu máy ảnh:
+    • Setup (vali) > USB Connection: PC Remote
+    • Setup > USB LUN Setting: Multi
+    • Camera > PC Remote Settings > Still Img. Save Dest.: PC+Camera
+      (hoặc PC Only nếu không có thẻ)
+    • Chất lượng ảnh: JPEG (Extra fine/Fine) hoặc RAW & JPEG
+    • Lấy nét: AF-S hoặc AF-C, bật Face/Eye AF
+    • Nên dùng pin giả / sạc qua cổng, vì PC Remote tốn pin
+  a7 III không có chế độ USB Streaming (UVC). Muốn có hình xem trước mượt hơn
+  thì dùng thêm capture card cắm cổng micro-HDMI, chọn nguồn "Camera ngoài
+  qua USB-C", và chọn "Ảnh gốc từ máy ảnh" = "App bấm chụp".
+  Khi đó phải dùng hub USB-C để cắm cả hai.
+
+CANON EOS (DSLR như 80D, 90D, 6D, 5D IV… và mirrorless R, RP, R6, R5, R8…)
+  Cáp: USB của máy ↔ USB-C của iPad.
+  Trong menu máy ảnh:
+    • Tắt Wi-Fi/Bluetooth (khi Wi-Fi bật, Canon thường khoá cổng USB)
+    • Chế độ chụp: P, Av hoặc M (tránh chế độ cảnh)
+    • Chất lượng ảnh: JPEG L hoặc RAW+JPEG
+    • Tắt tự tắt nguồn (Auto power off: Disable), dùng pin giả nếu có
+    • Ống kính để AF. Nếu máy không lấy được nét, app sẽ không chụp được.
+  Ảnh chụp đi thẳng vào iPad (không lưu thẻ). Muốn lưu cả thẻ, chọn
+  "Ảnh gốc từ máy ảnh" = "chờ ảnh" và bấm nút chụp trên máy hoặc remote.
+  Một số Canon đời mới (R8, R50, R6 II…) có thể bật UVC, cắm thẳng là
+  chạy như webcam; chọn nguồn "Camera ngoài qua USB-C".
+
+Nếu không thấy máy ảnh:
+  Bấm "Kết nối lại máy ảnh" trong cài đặt, rút ra cắm lại cáp, tắt bật máy ảnh.
+  Nếu máy kết nối được nhưng không chụp hoặc không có hình, gửi lại tên máy
+  và dòng trạng thái hiện trong cài đặt để chỉnh lệnh cho đúng máy.
+
+------------------------------------------------------------
+3. BẮT ĐẦU CHỤP
+------------------------------------------------------------
+  • Chạm nút lớn trên màn hình.
+  • Bấm nút âm lượng của iPad, hoặc remote chụp Bluetooth giá rẻ (loại
+    "AB Shutter", gửi phím âm lượng).
+  • Clicker trình chiếu / bàn phím: Space, Enter, mũi tên phải. Phím B: Boomerang.
+
+------------------------------------------------------------
+4. IN ẢNH
+------------------------------------------------------------
+  • Máy in AirPrint cùng Wi-Fi (Canon SELPHY CP1500 rất hợp, giấy 4×6).
+  • Cài đặt > In & lưu > "Chọn máy in mặc định": từ đó app in thẳng, không hỏi.
+  • Bố cục dải 2×6 được in 2 dải trên một tờ 4×6, cắt đôi là có 2 dải.
+
+  MÁY IN DNP (DS620A, DS-RX1HS, QW410, DS820A, DS40, DS80)
+  • iPad chưa in thẳng qua USB được với app này (xem mục 6). Hiện dùng một bộ
+    chuyển AirPrint cắm cổng USB của máy in:
+      - DNP WCM2 / WCM-Plus (hàng chính hãng DNP), hoặc AirCast Pro 3
+      - hoặc tự làm bằng Raspberry Pi chạy CUPS + Gutenprint (rẻ, cần cài đặt)
+  • Bộ chuyển thường hiện nhiều "máy in" theo khổ giấy. Trong Cài đặt > In & lưu:
+      - "Chọn máy in mặc định": chọn hàng 4x6
+      - "Máy in riêng cho dải 2×6": chọn hàng 2x6x2 → DNP in tờ 4×6 rồi tự cắt đôi
+  • Nối iPad với bộ chuyển bằng cáp mạng (đầu chuyển USB-C ↔ LAN) cho ổn định
+    nhất; Wi-Fi của bộ chuyển cũng được.
+
+------------------------------------------------------------
+5. VẬN HÀNH SỰ KIỆN
+------------------------------------------------------------
+  • Vào cài đặt: bánh răng góc trên bên phải, PIN mặc định 1234 (nhớ đổi).
+  • Khoá iPad cho khách: Cài đặt iPad > Trợ năng > Truy cập được hướng dẫn
+    (Guided Access) > bật. Mở PhotoBooth, bấm nút nguồn 3 lần để khoá.
+  • Ảnh nằm trong Thư viện của app; sau sự kiện dùng "Xuất tất cả" (AirDrop,
+    lưu vào Tệp, Google Drive…) hoặc bật "Tự lưu vào thư viện Ảnh".
+  • Overlay: thiết kế PNG nền trong suốt đúng kích thước ghi trong cài đặt
+    (dải 2×6 = 600×1800 px, 6×4 ngang = 1800×1200 px, 4×6 dọc = 1200×1800 px).
+
+------------------------------------------------------------
+6. IN THẲNG QUA USB RA MÁY DNP (CHƯA CÓ)
+------------------------------------------------------------
+  iPad M1 làm được việc này qua DriverKit (driver USB chạy trong app, người dùng
+  bật ở Cài đặt iPad > PhotoBooth > Driver). Để làm cần:
+    • Máy Mac với Xcode (Swift Playgrounds không làm được driver)
+    • Tài khoản Apple Developer trả phí, và xin Apple cấp quyền DriverKit USB
+      cho mã hãng của DNP
+    • Viết giao thức in riêng của DNP (lệnh điều khiển, khổ giấy, dao cắt,
+      lớp phủ bóng/mờ)
