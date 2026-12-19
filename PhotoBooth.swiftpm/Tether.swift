@@ -44,7 +44,7 @@ struct PTPResult {
     var ok: Bool { code == 0x2001 || code == 0 }
 }
 
-final class TetherService: NSObject, ObservableObject, ICDeviceBrowserDelegate, ICCameraDeviceDelegate, ICCameraDeviceDownloadDelegate {
+final class TetherService: NSObject, ObservableObject, ICDeviceBrowserDelegate, ICCameraDeviceDelegate, ICCameraDeviceDownloadDelegate, @unchecked Sendable {
     @Published private(set) var cameraName: String?
     @Published private(set) var status = "Chưa bật kết nối máy ảnh USB"
     @Published private(set) var ready = false

@@ -29,7 +29,7 @@ final class FrameBox: @unchecked Sendable {
 
 // MARK: - Dịch vụ camera (camera iPad + camera ngoài UVC trên iPadOS 17)
 
-final class CameraService: NSObject, ObservableObject, AVCaptureVideoDataOutputSampleBufferDelegate {
+final class CameraService: NSObject, ObservableObject, AVCaptureVideoDataOutputSampleBufferDelegate, @unchecked Sendable {
     let session = AVCaptureSession()
     private let sessionQ = DispatchQueue(label: "booth.session")
     private let videoQ = DispatchQueue(label: "booth.video")

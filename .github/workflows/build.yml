@@ -39,11 +39,12 @@ jobs:
         working-directory: PhotoBooth.swiftpm
         run: |
           xcodebuild -list || true
-          set -o pipefail
           xcodebuild build -scheme PhotoBooth \
             -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|warning: .*deprecated|BUILD" || true
-          exit ${PIPESTATUS[0]}
+            CODE_SIGNING_ALLOWED=NO > build.log 2>&1
+          STATUS=$?
+          grep -E "error:|warning:|BUILD" build.log || true
+          exit $STATUS
       - name: Lưu nhật ký build
         if: always()
         uses: actions/upload-artifact@v4
